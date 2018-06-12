@@ -17,7 +17,23 @@ We just follow the setup instruction in [Lustre Documentation Page](http://doc.l
 Download the source code from [Lustre Connector For Hadoop](https://github.com/intel-hpdd/lustre-connector-for-hadoop)<br>
     -mvn compile<br>
     -mvn install<br>
-In the target directory, we can find **hadoop-lustre-plugin-3.2.0.jar**. We need to copy this file to $HADOOP_HOME/share/hadoop/common/lib in our hadoop node.<br>
+In the target directory, we can find **hadoop-lustre-plugin-3.2.0.jar**. We need to copy this file to **$HADOOP_HOME/share/hadoop/common/lib** in our hadoop node.<br><br>
+
+**Hadoop Node Installation**<br>
+Follow the instruction from lustre-connector-for-hadoop. One caveat, you've got to edit yarn-site.xml, add the followings:<br>
+<configuration><br>
+<property><br>
+<name>yarn.nodemanager.aux-services</name><br>
+<value>mapreduce_shuffle</value><br>
+</property><br>
+<property><br>
+<name>yarn.resourcemanager.scheduler.class</name><br>
+<value>org.apache.hadoop.yarn.server.resourcemanager.scheduler.fair.FairScheduler</value><br>
+</property><br>
+</configuration><br>
+
+
+
 
 
 
