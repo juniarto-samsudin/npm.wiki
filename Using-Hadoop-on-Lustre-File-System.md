@@ -23,17 +23,18 @@ In the target directory, we can find **hadoop-lustre-plugin-3.2.0.jar**. We need
 
 **Hadoop Node Installation**<br>
 Follow the instruction from lustre-connector-for-hadoop. One caveat, you've got to edit yarn-site.xml, add the followings:<br>
-```<configuration><br>
-<property><br>
-<name>yarn.nodemanager.aux-services</name><br>
-<value>mapreduce_shuffle</value><br>
-</property><br>
-<property><br>
-<name>yarn.resourcemanager.scheduler.class</name><br>
-<value>org.apache.hadoop.yarn.server.resourcemanager.scheduler.fair.FairScheduler</value><br>
-</property><br>
-</configuration><br>
-
+```Configuration
+<configuration>
+<property>
+<name>yarn.nodemanager.aux-services</name>
+<value>mapreduce_shuffle</value>
+</property>
+<property>
+<name>yarn.resourcemanager.scheduler.class</name>
+<value>org.apache.hadoop.yarn.server.resourcemanager.scheduler.fair.FairScheduler</value>
+</property>
+</configuration>
+```
 
 
 
