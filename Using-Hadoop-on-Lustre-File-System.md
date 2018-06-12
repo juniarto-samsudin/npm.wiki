@@ -10,6 +10,8 @@ We are using 5(five) Virtual Machines [VM]. All of them in the same network.<br>
 1. 3(three) VMs are lustre clustre [ 1 VM as Meta Data Server[MDS], 2 VMs as Object Storage Server[OSS]).<br>
 2. 2(two)   VMs are Hadoop Cluster [without HDFS]<br><br>
 
+![](https://github.com/juniarto-samsudin/npm/blob/master/topology.jpg)
+
 **Lustre Setup**<br>
 We just follow the setup instruction in [Lustre Documentation Page](http://doc.lustre.org/lustre_manual.xhtml). It is quite straighforward. One caveat you've got to pay attention to is interface binding. Please refer to [binding lustre to specific interface documentation](https://github.com/juniarto-samsudin/dataocean/blob/master/Binding%20lustre%20to%20a%20specific%20interface)<br><br>
 
