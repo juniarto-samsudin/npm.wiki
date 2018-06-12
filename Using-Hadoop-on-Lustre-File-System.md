@@ -1,7 +1,19 @@
 Hadoop typically use its own file-system, HDFS (Hadoop Distributed File System). However, since our HPC file system use Lustre FS, it poses a problem in using Hadoop in HPC infrastructure, since Lustre FS and HDFS are both distributed. This document provides a step by step instruction in to use hadoop on Lustre FS. HDFS is ignored.
 
-Source Code and Binary
+**Source Code and Binary**<br>
+1.[Lustre FS](http://lustre.org/)<br>
+2.[Lustre Connector For Hadoop](https://github.com/intel-hpdd/lustre-connector-for-hadoop)<br>
 
-Lustre FS
-Lustre Connector For Hadoop
-Topology
+
+**Topology**<br>
+We are using 5(five) Virtual Machines [VM]. All of them in the same network.<br>
+1. 3(three) VMs are lustre clustre [ 1 VM as Meta Data Server[MDS], 2 VMs as Object Storage Server[OSS]).<br>
+2. 2(two)   VMs are Hadoop Cluster [without HDFS]<br><br>
+
+**Lustre Setup**<br>
+We just follow the setup instruction in [Lustre Documentation Page](http://doc.lustre.org/lustre_manual.xhtml). It is quite straighforward. One caveat you've got to pay attention to is interface binding. Please refer to [binding lustre to specific interface documentation](https://github.com/juniarto-samsudin/dataocean/blob/master/Binding%20lustre%20to%20a%20specific%20interface)<br>
+
+
+
+
+
