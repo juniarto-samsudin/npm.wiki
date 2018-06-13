@@ -35,12 +35,16 @@ Disable IPV6<br>
    _net.ipv6.conf.all.disable_ipv6 = 1_<br>
    _net.ipv6.conf.default.disable_ipv6 = 1_<br>
 2. To make the settings effective, execute:<br>
-   # sysctl -p<br>
+   **#sysctl -p<br>##
 
 
 Follow the instruction from lustre-connector-for-hadoop. One caveat, you've got to edit yarn-site.xml, add the followings:<br>
 ```Configuration
 <configuration>
+<property>
+<name>yarn.resourcemanager.hostname</name>
+<value>centos4</value>
+</property>
 <property>
 <name>yarn.nodemanager.aux-services</name>
 <value>mapreduce_shuffle</value>
