@@ -22,6 +22,22 @@ Download the source code from [Lustre Connector For Hadoop](https://github.com/i
 In the target directory, we can find **hadoop-lustre-plugin-3.2.0.jar**. We need to copy this file to **$HADOOP_HOME/share/hadoop/common/lib** in our hadoop node.<br><br>
 
 **Hadoop Node Installation**<br>
+
+**IMPORTANT NOTE**<br>
+If you have not disable IPV6, you may encounter your application-master cannot reach your resource-manager.<br>
+To quickly check if this is the case, do a<br>
+       netstat -aln  | grep 8030<br>
+If you get something similar to :::8030, then your resource-manager is indeed listening on IPv6 port.<br>
+If its a IPv4 port, you should see something similar to 0.0.0.0:8030.<br>
+
+Disable IPV6<br>
+1. Add the followings in /etc/sysctl.conf:<br>
+   _net.ipv6.conf.all.disable_ipv6 = 1_<br>
+   _net.ipv6.conf.default.disable_ipv6 = 1_<br>
+2. To make the settings effective, execute:<br>
+   # sysctl -p<br>
+
+
 Follow the instruction from lustre-connector-for-hadoop. One caveat, you've got to edit yarn-site.xml, add the followings:<br>
 ```Configuration
 <configuration>
